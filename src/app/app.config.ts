@@ -1,8 +1,19 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
 import { routes } from './app.routes';
-
+import { provideToastr } from 'ngx-toastr';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import {  provideAnimations } from '@angular/platform-browser/animations';
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes)]
+  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), 
+   provideToastr({
+      positionClass: 'toast-top-right',
+      timeOut: 5000,  
+      progressBar: true,  
+      closeButton: true,  
+    }),
+    provideAnimationsAsync(),
+      provideAnimations(), 
+   
+]
 };

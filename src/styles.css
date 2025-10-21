@@ -1,1 +1,43 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+:root {
+  --color-bg: white; 
+  --color-bg-sidebar: rgb(229, 231, 235); 
+  --color-bg-header: white;
+  --color-text: rgb(17, 24, 39);
+  --color-text-sidebar: rgb(17, 24, 39);
+}
+
+.dark {
+  --color-bg: rgb(17, 24, 39);      
+  --color-bg-sidebar: rgb(30, 41, 59); 
+  --color-bg-header: rgb(17, 24, 39);
+  --color-text: rgb(229, 231, 235);
+  --color-text-sidebar: rgb(229, 231, 235);
+}
+
+body {
+  @apply bg-[var(--color-bg)] text-[var(--color-text)];
+}
+
+.active-link {
+  background-color: #e5e7eb; 
+  color: #111827; 
+  font-weight: 500;
+}
+
+
+.dark .active-link {
+  background-color: #374151;
+  color: #f9fafb; 
+}
+
+
+.active-parent {
+  background-color: #f3f4f6; 
+  font-weight: 500;
+}
+
+.dark .active-parent {
+  background-color: #4b5563; 
+}

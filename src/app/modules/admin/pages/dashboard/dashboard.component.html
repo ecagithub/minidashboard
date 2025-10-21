@@ -1,0 +1,47 @@
+<div class="container mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+
+  <div class="bg-[var(--color-bg)] shadow-lg rounded-2xl p-5 flex items-center justify-between hover:shadow-xl transition-colors duration-300 border border-white">
+    <div class="w-full flex flex-col items-center gap-2">
+      <div class="text-blue-500 text-3xl">
+        <i class="fas fa-users"></i>
+      </div>
+      <p class="text-[var(--color-text)] font-medium">Total Employees</p>
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">{{ totalEmployees }}</h2>
+    </div>
+  </div>
+
+ 
+  <div class="bg-[var(--color-bg)] shadow-lg rounded-2xl p-5 flex items-center justify-between hover:shadow-xl transition-colors duration-300 border border-white">
+    <div class="w-full flex flex-col items-center gap-2">
+      <div class="text-purple-500 text-3xl">
+        <i class="fas fa-user-plus"></i>
+      </div>
+      <p class="text-[var(--color-text)] font-medium">Recent Joinees</p>
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">{{ recentJoinees.length }}</h2>
+    </div>
+  </div>
+
+
+  <div class="bg-[var(--color-bg)] shadow-lg rounded-2xl p-5 flex items-center justify-between hover:shadow-xl transition-colors duration-300 border border-white">
+    <div class="w-full flex flex-col items-center gap-2">
+      <div class="text-yellow-500 text-3xl">
+        <i class="fas fa-user-check"></i>
+      </div>
+      <p class="text-[var(--color-text)] font-medium">Active Employees</p>
+      <h2 class="text-2xl font-bold text-[var(--color-text)]">{{ activeEmployees.length }}</h2>
+    </div>
+  </div>
+
+
+  <div class="bg-[var(--color-bg)] shadow-lg rounded-2xl p-5 hover:shadow-xl transition-colors duration-300 border border-white">
+    <p class="text-[var(--color-text)] font-medium mb-2">Departments</p>
+    <ul>
+      <li *ngFor="let dept of departments" class="flex justify-between border-b border-[var(--color-text)]/20 py-1">
+        <span class="text-[var(--color-text)]">{{ dept }}</span>
+        <span class="font-bold text-[var(--color-text)]">{{ departmentCounts[dept] || 0 }}</span>
+      </li>
+    </ul>
+  </div>
+
+</div>

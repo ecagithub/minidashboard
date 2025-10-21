@@ -1,0 +1,74 @@
+<div class="container mx-auto max-w-md p-6 bg-[var(--color-bg)] rounded-2xl shadow-lg transition-colors duration-300">
+  <h4 class="font-medium text-2xl text-center text-[var(--color-text)]">{{headerTitle}}</h4>
+  
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5">
+
+    <!-- Name -->
+    <div>
+      <label class="block text-[var(--color-text)] font-medium mb-1">Name</label>
+      <input 
+        formControlName="name" 
+        placeholder="Enter employee name"
+        class="w-full border border-[var(--color-text)]/30 rounded-lg px-3 py-2 bg-[var(--color-bg)] text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+      />
+      <div class="text-red-600 text-sm mt-1" *ngIf="getError('name','required') || getError('name','minlength')">
+        <small *ngIf="getError('name','required')">Name is required.</small>
+        <small *ngIf="getError('name','minlength')">Minimum 3 characters.</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-[var(--color-text)] font-medium mb-1">Email</label>
+      <input 
+        formControlName="email" 
+        placeholder="Enter email address"
+        class="w-full border border-[var(--color-text)]/30 rounded-lg px-3 py-2 bg-[var(--color-bg)] text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+      />
+      <div class="text-red-600 text-sm mt-1" *ngIf="getError('email','required') || getError('email','email')">
+        <small *ngIf="getError('email','required')">Email is required.</small>
+        <small *ngIf="getError('email','email')">Enter a valid email.</small>
+      </div>
+    </div>
+
+    <!-- Department -->
+    <div>
+      <label class="block text-[var(--color-text)] font-medium mb-1">Department</label>
+      <select 
+        formControlName="department"
+        class="w-full border border-[var(--color-text)]/30 rounded-lg px-3 py-2 bg-[var(--color-bg)] text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+      >
+        <option value="">Select Department</option>
+        <option *ngFor="let d of departments" [value]="d">{{ d }}</option>
+      </select>
+      <div class="text-red-600 text-sm mt-1" *ngIf="getError('department','required')">
+        <small>Department is required.</small>
+      </div>
+    </div>
+
+    <!-- Date of Joining -->
+    <div>
+      <label class="block text-[var(--color-text)] font-medium mb-1">Date of Joining</label>
+      <input 
+        type="date" 
+        formControlName="dateOfJoining"
+        class="w-full border border-[var(--color-text)]/30 rounded-lg px-3 py-2 bg-[var(--color-bg)] text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+      />
+      <div class="text-red-600 text-sm mt-1" *ngIf="getError('dateOfJoining','required') || getError('dateOfJoining','future')">
+        <small *ngIf="getError('dateOfJoining','required')">Date is required.</small>
+        <small *ngIf="getError('dateOfJoining','future')">Date cannot be in future.</small>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-end gap-3 mt-4">
+      <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium shadow-md transition transform hover:-translate-y-0.5">
+        Save
+      </button>
+      <button type="button" (click)="cancel()" class="bg-[var(--color-bg-sidebar)] hover:bg-[var(--color-bg-header)] text-[var(--color-text)] px-5 py-2 rounded-lg font-medium transition transform hover:-translate-y-0.5">
+        Cancel
+      </button>
+    </div>
+
+  </form>
+</div>

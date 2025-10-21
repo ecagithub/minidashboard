@@ -1,0 +1,120 @@
+<nav
+  class="fixed top-0 left-0 h-full z-50 transform transition-transform duration-300 ease-in-out 
+  bg-[var(--color-bg-header)] text-[var(--color-text-sidebar)]
+  lg:static lg:translate-x-0"
+  [ngClass]="{
+    'translate-x-0 w-64': isSidebarVisible && isMobile,
+    '-translate-x-full w-64': !isSidebarVisible && isMobile,
+    'w-64': !isCollapsed && !isMobile,
+    'w-20': isCollapsed && !isMobile
+  }"
+>
+  <!-- Logo -->
+  <div class="flex items-center justify-center h-[72px] font-bold bg-[var(--color-bg-header)]">
+    <span *ngIf="!isCollapsed" class="text-lg">MiniDash</span>
+    <span *ngIf="isCollapsed" class="text-sm">MD</span>
+  </div>
+
+  <!-- Collapse Button -->
+  <button
+    class="absolute -right-[10px] top-1/2 -translate-y-1/2 w-8 h-8 
+    bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-300
+    flex items-center justify-center rounded-md hover:bg-gray-300 dark:hover:bg-gray-700 
+    hidden lg:flex z-60"
+    (click)="toggleCollapse()"
+  >
+    <i
+      class="fa-solid fa-angles-left transition-transform duration-300"
+      [ngClass]="{ 'rotate-180': isCollapsed }"
+    ></i>
+  </button>
+
+  <!-- Menu Items -->
+  <ul class="mt-4 space-y-1">
+    <li *ngFor="let item of menuItems" class="relative group">
+      <!-- Parent Item -->
+      <a
+        *ngIf="!item.children"
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center justify-between px-3 py-2 rounded cursor-pointer transition
+          hover:bg-gray-100 hover:text-gray-900
+          dark:hover:bg-gray-700 dark:hover:text-gray-100"
+        [ngClass]="{ 'justify-center': isCollapsed }"
+      >
+        <div class="flex items-center gap-3">
+          <i [class]="item.icon"></i>
+          <span *ngIf="!isCollapsed || isMobile">{{ item.title }}</span>
+        </div>
+      </a>
+
+      <!-- Parent with Children -->
+      <div
+        *ngIf="item.children"
+        class="flex items-center justify-between px-3 py-2 rounded cursor-pointer transition
+          hover:bg-gray-100 dark:hover:bg-gray-700"
+        [routerLinkActive]="['active-parent']"
+          [routerLinkActiveOptions]="{ exact: true }"
+        
+        (click)="toggleMenu(item.title)"
+        [ngClass]="{ 'justify-center': isCollapsed }"
+      >
+        <div class="flex items-center gap-3">
+          <i [class]="item.icon"></i>
+          <span *ngIf="!isCollapsed || isMobile">{{ item.title }}</span>
+        </div>
+
+        <i
+          *ngIf="!isCollapsed || isMobile"
+          class="fa-solid fa-chevron-down text-xs transition-transform duration-200"
+          [ngClass]="{ 'rotate-180': isExpanded(item.title) }"
+        ></i>
+      </div>
+
+  
+<!-- Expanded Sidebar -->
+<ul
+  *ngIf="!isCollapsed && item.children"
+  class="ml-6 overflow-hidden transition-[max-height] duration-300"
+  [style.maxHeight]="isExpanded(item.title) ? '400px' : '0px'"
+>
+  <li *ngFor="let child of item.children">
+    <a
+      [routerLink]="child.route"
+      routerLinkActive="active-link"
+      class="flex items-center gap-2 px-3 py-2 rounded text-sm transition
+        hover:bg-gray-200 hover:text-gray-900
+        dark:hover:bg-gray-800 dark:hover:text-gray-100"
+      (click)="onLinkClick()"
+    >
+      <i *ngIf="child.icon" [class]="child.icon"></i>
+      <span>{{ child.title }}</span>
+    </a>
+  </li>
+</ul>
+
+<!-- Collapsed Sidebar -->
+<ul
+  class="absolute top-0 left-full w-52 bg-[var(--color-bg-header)] shadow-lg rounded-lg p-2 hidden group-hover:flex flex-col z-50"
+  *ngIf="isCollapsed && item.children"
+>
+  <li *ngFor="let child of item.children">
+    <a
+      [routerLink]="child.route"
+      routerLinkActive="active-link"
+      class="flex items-center gap-2 px-3 py-2 rounded text-sm transition
+        hover:bg-gray-200 hover:text-gray-900
+        dark:hover:bg-gray-800 dark:hover:text-gray-100"
+      (click)="onLinkClick()"
+    >
+      <i *ngIf="child.icon" [class]="child.icon"></i>
+      <span>{{ child.title }}</span>
+    </a>
+  </li>
+</ul>
+
+
+    </li>
+  </ul>
+</nav>

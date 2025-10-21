@@ -1,0 +1,31 @@
+[
+  {
+    "title": "Dashboard",
+    "icon": "dashboard",
+    "route": "/dashboard"
+  },
+  {
+    "title": "Employees",
+    "icon": "group",
+    "route": "/employees",
+    "children": [
+      { "title": "List Employees", "route": "/employees/list" },
+      { "title": "Add Employee", "route": "/employees/add" }
+    ]
+  },
+  {
+    "title": "Departments",
+    "icon": "business",
+    "route": "/departments"
+  },
+  {
+    "title": "Reports",
+    "icon": "bar_chart",
+    "route": "/reports"
+  },
+  {
+    "title": "Settings",
+    "icon": "settings",
+    "route": "/settings"
+  }
+]

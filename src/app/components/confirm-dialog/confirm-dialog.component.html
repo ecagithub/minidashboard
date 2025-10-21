@@ -1,0 +1,26 @@
+<div
+  *ngIf="isOpen"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+>
+  <div class="bg-[var(--color-bg-sidebar)] text-[var(--color-text)] rounded-xl shadow-lg p-6 w-80 md:w-96 transition-colors">
+    
+    <h3 class="text-xl font-semibold mb-4">{{ title }}</h3>
+    <p class="mb-6">{{ message }}</p>
+
+    <div class="flex justify-end gap-3">
+      <button
+        (click)="onCancel()"
+        class="px-4 py-2 bg-[var(--color-bg-header)] hover:bg-[var(--color-bg-sidebar)] text-[var(--color-text)] rounded-md transition"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="onConfirm()"
+        class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-md transition"
+      >
+        Delete
+      </button>
+    </div>
+
+  </div>
+</div>
